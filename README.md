@@ -68,3 +68,10 @@ without the tenant scope.
   `--creator-sid … --json`.
 - `server/bridge.test.mjs` — routing, 400 without scope, 405 on writes,
   404 unknown, 502 CLI failure, no-store JSON headers.
+
+## CI
+
+`ci/github-actions-ci.yml` runs typecheck, tests and build. It is **inactive**: the token that
+pushed it has no `workflow` scope, so GitHub refuses files under `.github/workflows/`. Add it as
+`.github/workflows/ci.yml` (for example in the GitHub web editor) to turn CI on. The same three
+commands pass locally: `npm run typecheck`, `npm test` (28 tests), `npm run build`.
